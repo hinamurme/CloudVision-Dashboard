@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# CNAPP Dashboard
 
-## Getting Started
+A dynamic cloud security dashboard. Users can add, remove, select and search widgets. All changes stay saved after a browser refresh.
 
-First, run the development server:
+**Built with:** Next.js (App Router), React, JavaScript, Redux Toolkit, React Redux, Tailwind CSS, Lucide React and LocalStorage.
+
+## Run locally
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```bash
+git clone <your-repository-url>
+cd frontend-dashboard
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+If you received a zip file, extract it, open a terminal in the `frontend-dashboard` folder, and start from `npm install`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Production build:
 
-## Learn More
+```bash
+npm run build
+npm start
+```
 
-To learn more about Next.js, take a look at the following resources:
+Internet access is needed for `npm install` and to download the Poppins font the first time the app runs or builds.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Feature | How to use it |
+| --- | --- |
+| Add widget | Click **Add Widget**, fill in the name and text, and choose a category. |
+| Remove widget | Click the cross icon on a widget. |
+| Manage widgets | Click **Manage Widgets**, check or uncheck widgets, then click **Confirm**. A removed widget can be selected again here. |
+| Search | Type a widget name in the search bar. Search covers the widgets currently shown on the dashboard. |
+| Saved changes | Refresh the page. Your changes are still there. |
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```text
+src/
+  app/
+    layout.js               Font, page title and StoreProvider
+    page.js                 Shows the Dashboard
+    globals.css             Tailwind and project colours
+  components/
+    Dashboard.jsx           Main page: load/save, search filter and modals
+    Header.jsx              Top bar
+    SearchBar.jsx           Search input
+    Category.jsx            One category with its widgets
+    Widget.jsx              One widget card with the cross icon
+    Modal.jsx               Reusable side panel
+    ModalButtons.jsx        Reusable Cancel and submit buttons
+    AddWidgetModal.jsx      Add widget form
+    ManageWidgetsModal.jsx  Category tabs and checkboxes
+    StoreProvider.jsx       Connects the Redux store to the app
+  redux/
+    store.js                Creates the Redux store
+    widgetSlice.js          State and actions
+    localStorage.js         Reads and saves the dashboard
+  data/
+    dashboardData.json      Default categories and widgets
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## JSON structure
+
+`dashboardData.json` has a list of categories. Each category has a list of widgets.
+
+```json
+{
+  "id": "cspm",
+  "name": "CSPM Executive Dashboard",
+  "tabName": "CSPM",
+  "widgets": [
+    {
+      "id": "cspm-1",
+      "name": "Cloud Accounts",
+      "text": "2 cloud accounts are connected and 2 accounts are not connected.",
+      "categoryId": "cspm",
+      "isVisible": true
+    }
+  ]
+}
+```
+
+- `tabName` is the short name shown in Manage Widgets.
+- `isVisible` decides whether the widget is shown on the dashboard.
+
+## How Redux Toolkit is used
+
+Components read data with `useSelector` and change it with `useDispatch`.
+
+| Action | What it does |
+| --- | --- |
+| `loadDashboard` | Loads saved data from LocalStorage when the app starts. |
+| `addWidget` | Adds a new widget to its category. |
+| `removeWidget` | Sets `isVisible` to `false` for one widget. |
+| `updateSelectedWidgets` | Updates `isVisible` for all widgets after Confirm. |
+
+Example: click the cross icon → `dispatch(removeWidget(...))` → the store changes → React updates the dashboard → the change is saved.
+
+## LocalStorage and hydration
+
+The server cannot read LocalStorage. The first render therefore shows a loading message on both the server and the browser. After that, `useEffect` in `Dashboard.jsx` loads the saved data. This avoids a hydration mismatch.
+
+Saved data is used instead of the JSON file. To see the default dashboard again, or your own edits to the JSON file, run this in the browser console and refresh:
+
+```js
+localStorage.removeItem("cnapp-dashboard");
+```

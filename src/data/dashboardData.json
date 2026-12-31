@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "id": "cspm",
+      "name": "CSPM Executive Dashboard",
+      "tabName": "CSPM",
+      "widgets": [
+        {
+          "id": "cspm-1",
+          "name": "Cloud Accounts",
+          "text": "2 cloud accounts are connected and 2 accounts are not connected.",
+          "categoryId": "cspm",
+          "isVisible": true
+        },
+        {
+          "id": "cspm-2",
+          "name": "Cloud Account Risk Assessment",
+          "text": "9659 checks in total: 7253 passed, 1689 failed, 681 warnings and 36 not available.",
+          "categoryId": "cspm",
+          "isVisible": true
+        }
+      ]
+    },
+    {
+      "id": "cwpp",
+      "name": "CWPP Dashboard",
+      "tabName": "CWPP",
+      "widgets": [
+        {
+          "id": "cwpp-1",
+          "name": "Top 5 Namespace Specific Alerts",
+          "text": "No namespace alerts were found in the last 2 days.",
+          "categoryId": "cwpp",
+          "isVisible": true
+        },
+        {
+          "id": "cwpp-2",
+          "name": "Workload Alerts",
+          "text": "All workloads are healthy. There are no active alerts.",
+          "categoryId": "cwpp",
+          "isVisible": true
+        }
+      ]
+    },
+    {
+      "id": "registry",
+      "name": "Registry Scan",
+      "tabName": "Registry",
+      "widgets": [
+        {
+          "id": "registry-1",
+          "name": "Image Risk Assessment",
+          "text": "1470 vulnerabilities found, including 9 critical and 150 high.",
+          "categoryId": "registry",
+          "isVisible": true
+        },
+        {
+          "id": "registry-2",
+          "name": "Image Security Issues",
+          "text": "2 images scanned. Both have critical and high security issues.",
+          "categoryId": "registry",
+          "isVisible": true
+        }
+      ]
+    }
+  ]
+}
