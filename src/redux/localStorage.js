@@ -1,4 +1,4 @@
-const STORAGE_KEY = "cnapp-dashboard";
+const STORAGE_KEY = "cnapp-dashboard-v2";
 
 // Returns the saved categories, or null if nothing valid is saved.
 export function getSavedCategories() {

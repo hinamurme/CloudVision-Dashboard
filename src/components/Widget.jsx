@@ -1,6 +1,7 @@
 import { useDispatch } from "react-redux";
 import { X } from "lucide-react";
 import { removeWidget } from "@/redux/widgetSlice";
+import WidgetContent from "./WidgetContent";
 
 export default function Widget({ widget }) {
   const dispatch = useDispatch();
@@ -12,23 +13,21 @@ export default function Widget({ widget }) {
   }
 
   return (
-    <article className="min-h-44 rounded-xl bg-white p-4 shadow-sm">
+    <article className="flex min-h-48 flex-col rounded-xl bg-white px-3 py-2.5 shadow-xs">
       <div className="flex items-start justify-between gap-2">
-        <h3 className="min-w-0 pt-1 text-sm font-semibold wrap-break-word">
+        <h3 className="min-w-0 pt-0.5 text-xs font-semibold wrap-break-word">
           {widget.name}
         </h3>
         <button
           type="button"
           onClick={handleRemove}
           aria-label={`Remove ${widget.name}`}
-          className="shrink-0 cursor-pointer rounded-md p-1.5 text-slate-500 hover:bg-red-50 hover:text-red-600"
+          className="-mr-1 shrink-0 cursor-pointer rounded-md p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
         >
-          <X size={16} />
+          <X size={14} />
         </button>
       </div>
-      <p className="mt-3 text-sm leading-6 text-slate-600 wrap-break-word">
-        {widget.text}
-      </p>
+      <WidgetContent widget={widget} />
     </article>
   );
 }

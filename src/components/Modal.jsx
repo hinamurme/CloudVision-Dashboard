@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 
-// Reusable side panel. AddWidgetModal and ManageWidgetsModal both use it.
+// Reusable side panel that opens on the right.
 // The browser's <dialog> element handles the Escape key and keyboard focus.
 export default function Modal({ title, onClose, children }) {
   const dialogRef = useRef(null);
@@ -17,11 +17,11 @@ export default function Modal({ title, onClose, children }) {
       ref={dialogRef}
       onCancel={onClose}
       aria-label={title}
-      className="ml-auto h-dvh max-h-none w-full max-w-lg bg-white text-slate-900 backdrop:bg-black/50"
+      className="ml-auto h-dvh max-h-none w-full max-w-xl bg-white text-slate-900 backdrop:bg-black/50"
     >
       <div className="flex h-full flex-col">
-        <div className="flex items-center justify-between bg-navy px-5 py-3 text-white">
-          <h2 className="font-medium">{title}</h2>
+        <div className="flex items-center justify-between bg-navy px-3 py-1.5 text-white">
+          <h2 className="text-xs font-medium">{title}</h2>
           <button
             type="button"
             onClick={onClose}

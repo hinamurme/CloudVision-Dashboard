@@ -8,58 +8,128 @@
         {
           "id": "cspm-1",
           "name": "Cloud Accounts",
-          "text": "2 cloud accounts are connected and 2 accounts are not connected.",
+          "text": "2 connected and 2 not connected accounts.",
           "categoryId": "cspm",
-          "isVisible": true
+          "isVisible": true,
+          "chart": {
+            "type": "donut",
+            "total": 2,
+            "totalLabel": "Total",
+            "items": [
+              { "label": "Connected", "value": 2, "color": "#5478ff" },
+              { "label": "Not Connected", "value": 2, "color": "#dfe8ff" }
+            ]
+          }
         },
         {
           "id": "cspm-2",
           "name": "Cloud Account Risk Assessment",
-          "text": "9659 checks in total: 7253 passed, 1689 failed, 681 warnings and 36 not available.",
+          "text": "Result of 9659 security checks.",
           "categoryId": "cspm",
-          "isVisible": true
+          "isVisible": true,
+          "chart": {
+            "type": "donut",
+            "total": 9659,
+            "totalLabel": "Total",
+            "items": [
+              { "label": "Failed", "value": 1689, "color": "#b71414" },
+              { "label": "Warning", "value": 681, "color": "#fbd334" },
+              { "label": "Not available", "value": 36, "color": "#c3cad3" },
+              { "label": "Passed", "value": 7253, "color": "#1ca65b" }
+            ]
+          }
         }
       ]
     },
     {
       "id": "cwpp",
-      "name": "CWPP Dashboard",
+      "name": "CWPP Dashboard:",
       "tabName": "CWPP",
       "widgets": [
         {
           "id": "cwpp-1",
           "name": "Top 5 Namespace Specific Alerts",
-          "text": "No namespace alerts were found in the last 2 days.",
+          "text": "No Graph data available!",
           "categoryId": "cwpp",
-          "isVisible": true
+          "isVisible": true,
+          "chart": { "type": "empty" }
         },
         {
           "id": "cwpp-2",
           "name": "Workload Alerts",
-          "text": "All workloads are healthy. There are no active alerts.",
+          "text": "No Graph data available!",
           "categoryId": "cwpp",
-          "isVisible": true
+          "isVisible": true,
+          "chart": { "type": "empty" }
         }
       ]
     },
     {
       "id": "registry",
       "name": "Registry Scan",
-      "tabName": "Registry",
+      "tabName": "Image",
       "widgets": [
         {
           "id": "registry-1",
           "name": "Image Risk Assessment",
-          "text": "1470 vulnerabilities found, including 9 critical and 150 high.",
+          "text": "1470 vulnerabilities found.",
           "categoryId": "registry",
-          "isVisible": true
+          "isVisible": true,
+          "chart": {
+            "type": "bar",
+            "total": 1470,
+            "totalLabel": "Total Vulnerabilities",
+            "items": [
+              { "label": "Critical", "value": 9, "color": "#7a0f0f" },
+              { "label": "High", "value": 150, "color": "#d1261f" },
+              { "label": "Medium", "value": 790, "color": "#ee9634" },
+              { "label": "Low", "value": 480, "color": "#f6c63c" },
+              { "label": "Unknown", "value": 41, "color": "#aaa7a5" }
+            ]
+          }
         },
         {
           "id": "registry-2",
           "name": "Image Security Issues",
-          "text": "2 images scanned. Both have critical and high security issues.",
+          "text": "2 images scanned.",
           "categoryId": "registry",
-          "isVisible": true
+          "isVisible": true,
+          "chart": {
+            "type": "bar",
+            "total": 2,
+            "totalLabel": "Total Images",
+            "items": [
+              { "label": "Critical", "value": 2, "color": "#7a0f0f" },
+              { "label": "High", "value": 2, "color": "#d1261f" },
+              { "label": "Medium", "value": 2, "color": "#ee9634" },
+              { "label": "Low", "value": 1, "color": "#f6c63c" },
+              { "label": "Unknown", "value": 1, "color": "#aaa7a5" }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "ticket",
+      "name": "Ticket Dashboard",
+      "tabName": "Ticket",
+      "hideWhenEmpty": true,
+      "widgets": [
+        {
+          "id": "ticket-1",
+          "name": "Open Tickets",
+          "text": "No Graph data available!",
+          "categoryId": "ticket",
+          "isVisible": false,
+          "chart": { "type": "empty" }
+        },
+        {
+          "id": "ticket-2",
+          "name": "Resolved Tickets",
+          "text": "No Graph data available!",
+          "categoryId": "ticket",
+          "isVisible": false,
+          "chart": { "type": "empty" }
         }
       ]
     }

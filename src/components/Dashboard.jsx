@@ -2,20 +2,19 @@
 
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { ListChecks, Plus } from "lucide-react";
 import { loadDashboard } from "@/redux/widgetSlice";
 import { getSavedCategories, saveCategories } from "@/redux/localStorage";
 import Header from "./Header";
+import Toolbar from "./Toolbar";
 import Category from "./Category";
 import AddWidgetModal from "./AddWidgetModal";
-import ManageWidgetsModal from "./ManageWidgetsModal";
 
 export default function Dashboard() {
   const dispatch = useDispatch();
   const { categories, isLoaded } = useSelector((state) => state.dashboard);
 
   const [searchText, setSearchText] = useState("");
-  const [openModal, setOpenModal] = useState(null); // null, "add" or "manage"
+  const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedCategoryId, setSelectedCategoryId] = useState("");
 
   // Load saved data. useEffect runs only in the browser, after hydration,
@@ -43,21 +42,17 @@ export default function Dashboard() {
     ),
   }));
 
-  // While searching, hide the categories that have no matching widget.
-  if (isSearching) {
-    categoriesToShow = categoriesToShow.filter(
-      (category) => category.widgets.length > 0
-    );
-  }
+  // Hide empty categories while searching. "hideWhenEmpty" categories (Ticket)
+  // stay hidden until the user selects a widget for them.
+  categoriesToShow = categoriesToShow.filter(
+    (category) =>
+      category.widgets.length > 0 || (!isSearching && !category.hideWhenEmpty)
+  );
 
   function openAddModal(categoryId) {
     setSearchText(""); // so the new widget is not hidden by an old search
     setSelectedCategoryId(categoryId);
-    setOpenModal("add");
-  }
-
-  function closeModal() {
-    setOpenModal(null);
+    setIsModalOpen(true);
   }
 
   // Wait for LocalStorage, so old widgets do not flash on the screen.
@@ -71,29 +66,8 @@ export default function Dashboard() {
     <>
       <Header searchText={searchText} onSearchChange={setSearchText} />
 
-      <main className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <h1 className="text-xl font-semibold">CNAPP Dashboard</h1>
-
-          <div className="flex gap-2">
-            <button
-              type="button"
-              onClick={() => openAddModal(categories[0].id)}
-              className="flex cursor-pointer items-center gap-2 rounded-md border border-slate-300 bg-white px-3 py-2 text-sm hover:border-navy hover:text-navy"
-            >
-              Add Widget
-              <Plus size={16} />
-            </button>
-            <button
-              type="button"
-              onClick={() => setOpenModal("manage")}
-              className="flex cursor-pointer items-center gap-2 rounded-md border border-navy bg-white px-3 py-2 text-sm font-medium text-navy hover:bg-navy hover:text-white"
-            >
-              <ListChecks size={16} />
-              Manage Widgets
-            </button>
-          </div>
-        </div>
+      <main className="px-4 py-4 sm:px-7">
+        <Toolbar onAddWidget={() => openAddModal(categories[0].id)} />
 
         {categoriesToShow.map((category) => (
           <Category
@@ -111,13 +85,12 @@ export default function Dashboard() {
         )}
       </main>
 
-      {openModal === "add" && (
+      {isModalOpen && (
         <AddWidgetModal
           defaultCategoryId={selectedCategoryId}
-          onClose={closeModal}
+          onClose={() => setIsModalOpen(false)}
         />
       )}
-      {openModal === "manage" && <ManageWidgetsModal onClose={closeModal} />}
     </>
   );
 }

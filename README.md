@@ -32,11 +32,14 @@ Internet access is needed for `npm install` and to download the Poppins font the
 
 | Feature | How to use it |
 | --- | --- |
-| Add widget | Click **Add Widget**, fill in the name and text, and choose a category. |
-| Remove widget | Click the cross icon on a widget. |
-| Manage widgets | Click **Manage Widgets**, check or uncheck widgets, then click **Confirm**. A removed widget can be selected again here. |
+| Add widget | Click **Add Widget**, choose a category tab, click **Create new widget**, enter the name and text, then click **Confirm**. |
+| Remove widget | Click the cross icon, or uncheck the widget in the **Add Widget** panel. |
+| Show a widget again | Check it in the **Add Widget** panel, then click **Confirm**. |
 | Search | Type a widget name in the search bar. Search covers the widgets currently shown on the dashboard. |
 | Saved changes | Refresh the page. Your changes are still there. |
+| Reset | Open the three-dot menu and click **Reset dashboard**. |
+
+The time range menu only changes its label, because the sample data has no dates.
 
 ## Project structure
 
@@ -47,15 +50,20 @@ src/
     page.js                 Shows the Dashboard
     globals.css             Tailwind and project colours
   components/
-    Dashboard.jsx           Main page: load/save, search filter and modals
+    Dashboard.jsx           Main page: load/save, search filter and modal
     Header.jsx              Top bar
     SearchBar.jsx           Search input
+    Toolbar.jsx             Dashboard title and buttons
+    Dropdown.jsx            Reusable icon button with a small menu
     Category.jsx            One category with its widgets
     Widget.jsx              One widget card with the cross icon
+    WidgetContent.jsx       Chooses a chart or text for the widget
+    DonutChart.jsx          Donut chart (SVG)
+    BarChart.jsx            Coloured bar
+    ChartLegend.jsx         Labels used by both charts
     Modal.jsx               Reusable side panel
-    ModalButtons.jsx        Reusable Cancel and submit buttons
-    AddWidgetModal.jsx      Add widget form
-    ManageWidgetsModal.jsx  Category tabs and checkboxes
+    AddWidgetModal.jsx      Category tabs, checkboxes and Confirm
+    NewWidgetForm.jsx       Widget name and text inputs
     StoreProvider.jsx       Connects the Redux store to the app
   redux/
     store.js                Creates the Redux store
@@ -78,16 +86,27 @@ src/
     {
       "id": "cspm-1",
       "name": "Cloud Accounts",
-      "text": "2 cloud accounts are connected and 2 accounts are not connected.",
+      "text": "2 connected and 2 not connected accounts.",
       "categoryId": "cspm",
-      "isVisible": true
+      "isVisible": true,
+      "chart": {
+        "type": "donut",
+        "total": 2,
+        "totalLabel": "Total",
+        "items": [
+          { "label": "Connected", "value": 2, "color": "#5478ff" },
+          { "label": "Not Connected", "value": 2, "color": "#dfe8ff" }
+        ]
+      }
     }
   ]
 }
 ```
 
-- `tabName` is the short name shown in Manage Widgets.
+- `tabName` is the short name shown on the tab in the Add Widget panel.
 - `isVisible` decides whether the widget is shown on the dashboard.
+- `chart` is optional. Its `type` is `donut`, `bar` or `empty`. Without a chart, the widget shows its `text`.
+- `hideWhenEmpty` hides a category until it has a visible widget. The Ticket category uses it.
 
 ## How Redux Toolkit is used
 
@@ -96,6 +115,7 @@ Components read data with `useSelector` and change it with `useDispatch`.
 | Action | What it does |
 | --- | --- |
 | `loadDashboard` | Loads saved data from LocalStorage when the app starts. |
+| `resetDashboard` | Goes back to the default widgets from the JSON file. |
 | `addWidget` | Adds a new widget to its category. |
 | `removeWidget` | Sets `isVisible` to `false` for one widget. |
 | `updateSelectedWidgets` | Updates `isVisible` for all widgets after Confirm. |
@@ -106,8 +126,4 @@ Example: click the cross icon → `dispatch(removeWidget(...))` → the store ch
 
 The server cannot read LocalStorage. The first render therefore shows a loading message on both the server and the browser. After that, `useEffect` in `Dashboard.jsx` loads the saved data. This avoids a hydration mismatch.
 
-Saved data is used instead of the JSON file. To see the default dashboard again, or your own edits to the JSON file, run this in the browser console and refresh:
-
-```js
-localStorage.removeItem("cnapp-dashboard");
-```
+Saved data is used instead of the JSON file. After editing the JSON file, use **Reset dashboard** to see your edits.

@@ -18,6 +18,11 @@ const widgetSlice = createSlice({
       state.isLoaded = true;
     },
 
+    // Go back to the default widgets from the JSON file
+    resetDashboard(state) {
+      state.categories = dashboardData.categories;
+    },
+
     // payload: the complete new widget
     addWidget(state, action) {
       const newWidget = action.payload;
@@ -28,7 +33,7 @@ const widgetSlice = createSlice({
     },
 
     // payload: { categoryId, widgetId }
-    // We only hide the widget, so it can be selected again in Manage Widgets.
+    // We only hide the widget, so it can be selected again in the Add Widget panel.
     removeWidget(state, action) {
       const { categoryId, widgetId } = action.payload;
       const category = state.categories.find(
@@ -50,7 +55,12 @@ const widgetSlice = createSlice({
   },
 });
 
-export const { loadDashboard, addWidget, removeWidget, updateSelectedWidgets } =
-  widgetSlice.actions;
+export const {
+  loadDashboard,
+  resetDashboard,
+  addWidget,
+  removeWidget,
+  updateSelectedWidgets,
+} = widgetSlice.actions;
 
 export default widgetSlice.reducer;
