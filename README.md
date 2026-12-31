@@ -2,6 +2,8 @@
 
 A dynamic cloud security dashboard. Users can add, remove, select and search widgets. All changes stay saved after a browser refresh.
 
+**Live demo:** https://cloud-vision-dashboard.vercel.app
+
 **Built with:** Next.js (App Router), React, JavaScript, Redux Toolkit, React Redux, Tailwind CSS, Lucide React and LocalStorage.
 
 ## Run locally
@@ -9,15 +11,15 @@ A dynamic cloud security dashboard. Users can add, remove, select and search wid
 You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```bash
-git clone <your-repository-url>
-cd frontend-dashboard
+git clone https://github.com/hinamurme/CloudVision-Dashboard.git
+cd CloudVision-Dashboard
 npm install
 npm run dev
 ```
 
 Open http://localhost:3000.
 
-If you received a zip file, extract it, open a terminal in the `frontend-dashboard` folder, and start from `npm install`.
+If you received a zip file, extract it, open a terminal in the extracted folder (the one with `package.json`), and start from `npm install`.
 
 Production build:
 
